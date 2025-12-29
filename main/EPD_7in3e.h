@@ -48,6 +48,10 @@ Color Index
 #define EPD_7IN3E_BLUE 0x5  /// 101
 #define EPD_7IN3E_GREEN 0x6 /// 110
 
+#ifdef __cplusplus
+extern "C" {
+#endif
+
 void EPD_7IN3E_Init(void);
 void EPD_7IN3E_Init_Fast(void);
 void EPD_7IN3E_Clear(UBYTE color);
@@ -58,5 +62,9 @@ void EPD_7IN3E_Sleep(void);
 
 // was static:
 void EPD_7IN3E_TurnOnDisplay(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

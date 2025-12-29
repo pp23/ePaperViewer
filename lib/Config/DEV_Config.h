@@ -49,6 +49,7 @@
 #define _DEV_CONFIG_H_
 
 #include "Debug.h"
+#include "esp_err.h"
 #include <errno.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -81,6 +82,8 @@
 
 #endif
 
+#include "driver/spi_master.h"
+
 /**
  * data
  **/
@@ -99,19 +102,28 @@ extern int EPD_PWR_PIN;
 extern int EPD_MOSI_PIN;
 extern int EPD_SCLK_PIN;
 
+#ifdef __cplusplus
+extern "C" {
+#endif
 /*------------------------------------------------------------------------------------------------------*/
 void DEV_Digital_Write(UWORD Pin, UBYTE Value);
 UBYTE DEV_Digital_Read(UWORD Pin);
 
-void DEV_SPI_WriteCommand(UBYTE Value);
+esp_err_t DEV_SPI_WriteCommand(UBYTE Value);
 void DEV_SPI_Write_Parameter(uint8_t *pData, uint32_t Len);
 void DEV_Delay_ms(UDOUBLE xms);
 
 void DEV_SPI_SendData(UBYTE Reg);
-void DEV_SPI_SendnData(UBYTE *Reg, uint32_t Len);
+esp_err_t DEV_SPI_SendnData(UBYTE *Reg, uint32_t Len);
 UBYTE DEV_SPI_ReadData();
 
 UBYTE DEV_Module_Init(void);
 void DEV_Module_Exit(void);
+
+spi_device_handle_t DEV_GPIO_Init(void);
+
+#ifdef __cplusplus
+}
+#endif
 
 #endif

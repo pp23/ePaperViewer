@@ -75,7 +75,6 @@ parameter:
 static void EPD_7IN3E_ReadBusyH(void) {
   printf("e-Paper busy H\r\n");
   while (!DEV_Digital_Read(EPD_BUSY_PIN)) { // LOW: busy, HIGH: idle
-    printf("busy...\n");
     DEV_Delay_ms(1);
   }
   printf("e-Paper busy H release\r\n");
